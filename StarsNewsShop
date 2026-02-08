@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StarsNewsShop — официальный бот</title>
+  <meta name="description" content="StarsNewsShop — быстрый и удобный доступ через Telegram." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#101827;
+      --card2:#0f1a2b;
+      --text:#e8eefc;
+      --muted:#9fb0d0;
+      --accent:#5b7cfa;
+      --accent2:#2ee59d;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 12px 40px rgba(0,0,0,.45);
+      --radius:16px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(91,124,250,.35), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(46,229,157,.18), transparent 55%),
+        radial-gradient(1000px 600px at 50% 120%, rgba(91,124,250,.18), transparent 55%),
+        var(--bg);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px}
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:10px 0 22px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(91,124,250,1), rgba(46,229,157,1));
+      box-shadow: 0 10px 22px rgba(91,124,250,.15);
+    }
+    .nav{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .nav a{
+      color:var(--muted); font-size:14px; padding:8px 10px; border-radius:10px;
+      border:1px solid transparent;
+    }
+    .nav a:hover{border-color:var(--border); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:12px 16px; border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      box-shadow: none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      font-weight:650;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(91,124,250,1), rgba(91,124,250,.65));
+      border-color: rgba(91,124,250,.35);
+      box-shadow: 0 16px 50px rgba(91,124,250,.25);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(91,124,250,1), rgba(46,229,157,.75))}
+    .hero{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:18px;
+      align-items:stretch;
+    }
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 200px at 30% 0%, rgba(46,229,157,.18), transparent 55%),
+                  radial-gradient(500px 200px at 70% 0%, rgba(91,124,250,.18), transparent 55%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .heroCard > *{position:relative}
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 52ch;
+    }
+    .ctaRow{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .pill{
+      font-size:13px; color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px; border-radius:999px;
+    }
+    .sideCard{
+      background: linear-gradient(180deg, rgba(16,24,39,.92), rgba(16,24,39,.72));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+    }
+    .statGrid{display:grid; grid-template-columns:1fr; gap:12px}
+    .stat{
+      padding:14px; border-radius:14px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+    }
+    .stat b{display:block; font-size:18px; margin-bottom:4px}
+    .stat span{color:var(--muted); font-size:13px}
+    section{margin-top:22px}
+    .grid3{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(16,24,39,.7);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .steps{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .stepNum{
+      width:34px; height:34px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(91,124,250,.18);
+      border:1px solid rgba(91,124,250,.25);
+      font-weight:750;
+      margin-bottom:10px;
+    }
+    .faq details{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding:14px 14px;
+      background: rgba(255,255,255,.03);
+      margin-bottom:10px;
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:650;
+      outline:none;
+    }
+    .faq p{color:var(--muted); margin:10px 0 0; font-size:14px}
+    .final{
+      text-align:center;
+      padding:24px;
+      background: linear-gradient(135deg, rgba(91,124,250,.18), rgba(46,229,157,.10));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    footer{
+      margin-top:18px;
+      color: rgba(159,176,208,.8);
+      font-size: 13px;
+      text-align:center;
+      padding: 14px 0 0;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr}
+      .grid3, .steps{grid-template-columns: 1fr}
+      header{flex-direction:column; align-items:flex-start}
+      .nav{justify-content:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <!-- ЕДИНСТВЕННАЯ ССЫЛКА ДЛЯ ВСЕХ CTA -->
+  <script>
+    const CTA = "https://t.me/starsnwesstarsbot?start=5382396690";
+  </script>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:15px; color:var(--muted); font-weight:600;">Telegram бот</div>
+          <div style="font-size:18px;">StarsNewsShop</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#features">Преимущества</a>
+        <a href="#how">Как это работает</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" id="topCta" href="#">Открыть в Telegram</a>
+      </nav>
+    </header>
+
+    <div class="hero" id="top">
+      <div class="heroCard">
+        <h1>StarsNewsShop — доступ через Telegram за 1 минуту</h1>
+        <p class="sub">
+          Удобный интерфейс, быстрый запуск, всё в одном месте. Нажми кнопку ниже, чтобы открыть StarsNewsShop.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" id="heroCta1" href="#">Открыть StarsNewsShop</a>
+          <a class="btn" id="heroCta2" href="#how">Как работает</a>
+        </div>
+
+        <div class="pillRow" aria-label="Ключевые преимущества">
+          <div class="pill">Быстрый старт</div>
+          <div class="pill">Простой интерфейс</div>
+          <div class="pill">Работает в Telegram</div>
+          <div class="pill">Поддержка 24/7</div>
+        </div>
+      </div>
+
+      <aside class="sideCard">
+        <div class="statGrid">
+          <div class="stat">
+            <b>Без лишних шагов</b>
+            <span>Запуск прямо в Telegram — без регистраций на сайтах.</span>
+          </div>
+          <div class="stat">
+            <b>Прозрачно и понятно</b>
+            <span>Все действия и подсказки — внутри StarsNewsShop.</span>
+          </div>
+          <div class="stat">
+            <b>Быстрые кнопки</b>
+            <span>Один клик — и ты в нужном разделе.</span>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <a class="btn primary" id="sideCta" href="#" style="width:100%">Перейти в StarsNewsShop</a>
+        </div>
+      </aside>
+    </div>
+
+    <section id="features">
+      <div class="grid3">
+        <div class="card">
+          <h3>⚡ Мгновенный запуск</h3>
+          <p>Открывается сразу в Telegram по ссылке и готов к работе.</p>
+        </div>
+        <div class="card">
+          <h3>🔒 Удобно и безопасно</h3>
+          <p>Никаких сторонних форм — взаимодействие внутри Telegram.</p>
+        </div>
+        <div class="card">
+          <h3>🧭 Понятная навигация</h3>
+          <p>Кнопки и разделы устроены так, чтобы не тратить время.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="steps">
+        <div class="card">
+          <div class="stepNum">1</div>
+          <h3>Открой StarsNewsShop</h3>
+          <p>Нажми на кнопку “Открыть в Telegram”.</p>
+        </div>
+        <div class="card">
+          <div class="stepNum">2</div>
+          <h3>Нажми “Start”</h3>
+          <p>Telegram покажет кнопку запуска — это займёт секунду.</p>
+        </div>
+        <div class="card">
+          <div class="stepNum">3</div>
+          <h3>Пользуйся</h3>
+          <p>Дальше всё происходит внутри StarsNewsShop.</p>
+        </div>
+      </div>
+
+      <div class="final" style="margin-top:14px">
+        <h2 style="margin:0 0 8px; font-size:22px;">Готов начать?</h2>
+        <p style="margin:0 0 14px; color:var(--muted);">Открывай StarsNewsShop в Telegram по кнопке ниже.</p>
+        <a class="btn primary" id="finalCta" href="#">Открыть StarsNewsShop</a>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2 style="margin:0 0 12px; font-size:22px;">FAQ</h2>
+
+      <details>
+        <summary>Это официальный StarsNewsShop?</summary>
+        <p>Да, на этой странице все кнопки ведут на StarsNewsShop в Telegram.</p>
+      </details>
+
+      <details>
+        <summary>Нужно ли что-то устанавливать?</summary>
+        <p>Нет. Достаточно Telegram на телефоне или компьютере.</p>
+      </details>
+
+      <details>
+        <summary>Почему ссылка ведёт на Telegram?</summary>
+        <p>Потому что StarsNewsShop работает как Telegram-бот.</p>
+      </details>
+
+      <details>
+        <summary>Где кнопка запуска?</summary>
+        <p>После перехода по ссылке Telegram покажет кнопку “Start” (“Запустить”).</p>
+      </details>
+
+      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap">
+        <a class="btn primary" id="faqCta" href="#">Открыть StarsNewsShop</a>
+        <a class="btn" href="#top">Наверх</a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> StarsNewsShop • Все права защищены
+    </footer>
+  </div>
+
+  <script>
+    // Проставляем ссылки везде автоматически (чтобы не пропустить ни одной кнопки)
+    const ids = ["topCta","heroCta1","sideCta","finalCta","faqCta"];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = CTA;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
